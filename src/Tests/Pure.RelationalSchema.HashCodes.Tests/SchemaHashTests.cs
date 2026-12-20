@@ -399,6 +399,25 @@ public sealed record SchemaHashTests
     }
 
     [Fact]
+    public void DeterminedOnEmptyTablesAndForeignKeys()
+    {
+        IString name = new String("Sample name");
+        IReadOnlyCollection<ITable> tables = [];
+        IReadOnlyCollection<IForeignKey> foreignKeys = [];
+
+        IEnumerable<byte> expectedHash = SHA256.HashData(
+            [
+                .. _typePrefix,
+                .. new DeterminedHash(name),
+                .. new DeterminedHash(tables.Select(x => new TableHash(x))),
+                .. new DeterminedHash(foreignKeys.Select(x => new ForeignKeyHash(x))),
+            ]
+        );
+
+        Assert.Equal(expectedHash, new SchemaHash(new Schema(name, tables, foreignKeys)));
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

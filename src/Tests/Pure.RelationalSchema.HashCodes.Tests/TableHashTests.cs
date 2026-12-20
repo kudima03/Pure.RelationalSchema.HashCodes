@@ -357,6 +357,45 @@ public sealed record TableHashTests
     }
 
     [Fact]
+    public void DeterminedOnEmptyColumnsAndIndexes()
+    {
+        byte[] typePrefix =
+        [
+            184,
+            165,
+            151,
+            1,
+            198,
+            98,
+            50,
+            119,
+            182,
+            181,
+            80,
+            101,
+            192,
+            154,
+            105,
+            5,
+        ];
+
+        IString name = new String("Sample name");
+        IReadOnlyCollection<IColumn> columns = [];
+        IReadOnlyCollection<IIndex> indexes = [];
+
+        IEnumerable<byte> expectedHash = SHA256.HashData(
+            [
+                .. typePrefix,
+                .. new DeterminedHash(name),
+                .. new DeterminedHash(columns.Select(x => new ColumnHash(x))),
+                .. new DeterminedHash(indexes.Select(x => new IndexHash(x))),
+            ]
+        );
+
+        Assert.Equal(expectedHash, new TableHash(new Table(name, columns, indexes)));
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

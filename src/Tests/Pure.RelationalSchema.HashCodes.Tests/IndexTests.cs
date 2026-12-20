@@ -188,6 +188,23 @@ public sealed record IndexTests
     }
 
     [Fact]
+    public void DeterminedOnEmptyColumns()
+    {
+        IBool uniqueness = new True();
+        IReadOnlyCollection<IColumn> columns = [];
+
+        IEnumerable<byte> expectedHash = SHA256.HashData(
+            [
+                .. _typePrefix,
+                .. new DeterminedHash(uniqueness),
+                .. new DeterminedHash(columns.Select(x => new ColumnHash(x))),
+            ]
+        );
+
+        Assert.Equal(expectedHash, new IndexHash(new Index(uniqueness, columns)));
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
