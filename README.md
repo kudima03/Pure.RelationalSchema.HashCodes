@@ -61,9 +61,14 @@ ISchema schema = /* ... */;
 // Hash a full schema
 byte[] hash = new SchemaHash(schema).ToArray();
 
-// Reuse a pre-computed sub-hash
-IDeterminedHash tableHash = new TableHash(table);
-SchemaHash schemaHash = new SchemaHash(schemaName, tableHash, foreignKeyHash);
+// Reuse a pre-computed sub-hash. The tables argument is the hash of the whole
+// tables collection (an aggregate over the per-table hashes), not of one table.
+IDeterminedHash tablesHash = new DeterminedHash(schema.Tables.Select(t => new TableHash(t)));
+IDeterminedHash foreignKeysHash = new DeterminedHash(
+    schema.ForeignKeys.Select(fk => new ForeignKeyHash(fk))
+);
+SchemaHash schemaHash = new SchemaHash(schema.Name, tablesHash, foreignKeysHash);
+// schemaHash.SequenceEqual(new SchemaHash(schema)) is true
 
 // Compare two schemas structurally
 bool equal = new SchemaHash(schemaA).SequenceEqual(new SchemaHash(schemaB));
