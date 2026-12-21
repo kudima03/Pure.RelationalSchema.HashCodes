@@ -42,7 +42,7 @@ The `IndexHash` and `ForeignKeyHash` constructors that take a pre-computed colum
 ## Dependencies
 
 - [`Pure.HashCodes`](https://github.com/kudima03/Pure.HashCodes/tree/3.0.0) — core `IDeterminedHash` abstraction and `DeterminedHash` implementation
-- [`Pure.RelationalSchema.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Abstractions/tree/1.2.0) — `ISchema`, `ITable`, `IColumn`, `IColumnType`, `IIndex`, `IForeignKey` interfaces
+- [`Pure.RelationalSchema.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Abstractions/tree/1.3.0) — `ISchema`, `ITable`, `IColumn`, `IColumnType`, `IIndex`, `IForeignKey` interfaces
 
 ## Target Frameworks
 
