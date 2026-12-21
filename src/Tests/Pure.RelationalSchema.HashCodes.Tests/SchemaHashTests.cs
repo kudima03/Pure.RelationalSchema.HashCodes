@@ -111,9 +111,10 @@ public sealed record SchemaHashTests
             randomSchema.ForeignKeys
         );
 
-        Assert.Equal(
-            new SchemaHash(randomSchema).AsEnumerable(),
-            new SchemaHash(schemaWithReversedTables).AsEnumerable()
+        Assert.True(
+            new SchemaHash(randomSchema).SequenceEqual(
+                new SchemaHash(schemaWithReversedTables)
+            )
         );
     }
 
@@ -128,9 +129,10 @@ public sealed record SchemaHashTests
             randomSchema.ForeignKeys.Reverse()
         );
 
-        Assert.Equal(
-            new SchemaHash(randomSchema).AsEnumerable(),
-            new SchemaHash(schemaWithReversedTables).AsEnumerable()
+        Assert.True(
+            new SchemaHash(randomSchema).SequenceEqual(
+                new SchemaHash(schemaWithReversedTables)
+            )
         );
     }
 
@@ -391,7 +393,7 @@ public sealed record SchemaHashTests
         ];
 
         Assert.Equal(
-            "CA2280C217ACD33B5FBD7E32CE7B9BCEA3FAE6356BFADFB3D6FCCFBDF9AEDC2C",
+            "D67BA33F83E42F98DB67AF920303A1E17CDF7B35A87B524625022F5532E4BCC2",
             Convert.ToHexString(
                 new SchemaHash(new Schema(name, tables, foreignKeys)).ToArray()
             )
@@ -414,7 +416,10 @@ public sealed record SchemaHashTests
             ]
         );
 
-        Assert.Equal(expectedHash, new SchemaHash(new Schema(name, tables, foreignKeys)));
+        Assert.Equal(
+            expectedHash,
+            new SchemaHash(new Schema(name, tables, foreignKeys))
+        );
     }
 
     [Fact]

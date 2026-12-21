@@ -165,7 +165,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns.Reverse(), indexes)).ToArray()
             )
@@ -193,7 +193,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes.Reverse())).ToArray()
             )
@@ -349,7 +349,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes)).ToArray()
             )

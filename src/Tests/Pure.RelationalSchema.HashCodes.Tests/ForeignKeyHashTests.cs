@@ -501,7 +501,7 @@ public sealed record ForeignKeyHashTests
         );
 
         Assert.Equal(
-            "92683CB2463C911400D18121CBFBE36AF89C4B67926228E308BF78BC1590438D",
+            "889E10E4B26804B35B926B1B0F29EE5404DE6F3CC5EB9C59D578FF9FD6485835",
             Convert.ToHexString(new ForeignKeyHash(foreignKey).ToArray())
         );
     }
@@ -543,7 +543,7 @@ public sealed record ForeignKeyHashTests
         );
 
         Assert.Equal(
-            "54216FBD7A1DA51D3DA696527ED790ADB3B0A229BBEEE7DCDC8652E40F459879",
+            "C49F8C01EB63A9E5DBCC61845642C46C0C75F6481CF29281F4E092F8FBA95852",
             Convert.ToHexString(new ForeignKeyHash(foreignKey).ToArray())
         );
     }

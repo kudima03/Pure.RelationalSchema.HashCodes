@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** updated `Pure.HashCodes` to 3.0.0, which changes how strings
+  and aggregates are hashed. Every hash value produced by this package
+  changes, so persisted hashes must be recomputed.
+
+---
+
 ## [3.4.0] — 2026-11-11
 
 ### Added

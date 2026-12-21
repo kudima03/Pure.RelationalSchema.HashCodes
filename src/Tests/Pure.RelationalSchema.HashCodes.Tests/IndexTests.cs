@@ -182,7 +182,7 @@ public sealed record IndexTests
         ];
 
         Assert.Equal(
-            "975E8091A716FB7C61915C355449EDD67E98863259CC592D892F9639051C557E",
+            "59169B2F0B541CF9FAEE144AFB77D2E65838DBF3A78DB2A2D4A09801FCEAC0F1",
             Convert.ToHexString(new IndexHash(new Index(uniqueness, columns)).ToArray())
         );
     }

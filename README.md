@@ -36,7 +36,7 @@ Collections (tables, columns, indexes, foreign keys) are hashed in an order-inde
 
 ## Dependencies
 
-- [`Pure.HashCodes`](https://github.com/kudima03/Pure.HashCodes/tree/2.1.0) — core `IDeterminedHash` abstraction and `DeterminedHash` implementation
+- [`Pure.HashCodes`](https://github.com/kudima03/Pure.HashCodes/tree/3.0.0) — core `IDeterminedHash` abstraction and `DeterminedHash` implementation
 - [`Pure.RelationalSchema.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Abstractions/tree/1.2.0) — `ISchema`, `ITable`, `IColumn`, `IColumnType`, `IIndex`, `IForeignKey` interfaces
 
 ## Target Frameworks
