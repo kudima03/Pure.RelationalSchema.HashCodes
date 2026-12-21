@@ -166,7 +166,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns.Reverse(), indexes)).ToArray()
             )
@@ -194,9 +194,34 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes.Reverse())).ToArray()
+            )
+        );
+    }
+
+    [Fact]
+    public void IndexColumnsOrderMatters()
+    {
+        IColumn first = new Column(new String("a"), new IntColumnType());
+        IColumn second = new Column(new String("b"), new IntColumnType());
+
+        Assert.False(
+            new TableHash(
+                new Table(
+                    new String("t"),
+                    [first, second],
+                    [new Index(new False(), [first, second])]
+                )
+            ).SequenceEqual(
+                new TableHash(
+                    new Table(
+                        new String("t"),
+                        [first, second],
+                        [new Index(new False(), [second, first])]
+                    )
+                )
             )
         );
     }
@@ -350,7 +375,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "CB552FDF070AC358494C5028FBF5285D20523539DE8F9E0DDB5E764B905F3DD8",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes)).ToArray()
             )
@@ -393,7 +418,10 @@ public sealed record TableHashTests
             ]
         );
 
-        Assert.Equal(expectedHash, new TableHash(new Table(name, columns, indexes)));
+        Assert.Equal(
+            expectedHash,
+            new TableHash(new Table(name, columns, indexes))
+        );
     }
 
     [Fact]

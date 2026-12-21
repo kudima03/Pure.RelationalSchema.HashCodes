@@ -393,7 +393,7 @@ public sealed record SchemaHashTests
         ];
 
         Assert.Equal(
-            "D67BA33F83E42F98DB67AF920303A1E17CDF7B35A87B524625022F5532E4BCC2",
+            "C01671BCE91FD8396F8AE0BBC09A0358FC56FEBEB77A7B3642E2643821FF7513",
             Convert.ToHexString(
                 new SchemaHash(new Schema(name, tables, foreignKeys)).ToArray()
             )

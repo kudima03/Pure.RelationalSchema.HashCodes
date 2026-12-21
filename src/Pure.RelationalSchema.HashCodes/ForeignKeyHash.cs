@@ -63,12 +63,17 @@ public sealed record ForeignKeyHash : IDeterminedHash
         IEnumerable<IColumn> referencedColumns)
         : this(
             referencingTableHash,
-            new DeterminedHash(referencingColumns.Select(c => new ColumnHash(c))),
+            new OrderedColumnsHash(referencingColumns),
             referencedTable,
             referencedColumns
               )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IDeterminedHash referencingColumnsHash,
@@ -91,10 +96,15 @@ public sealed record ForeignKeyHash : IDeterminedHash
             referencingTable,
             referencingColumns,
             referencedTableHash,
-            new DeterminedHash(referencedColumns.Select(c => new ColumnHash(c)))
+            new OrderedColumnsHash(referencedColumns)
         )
     { }
 
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IEnumerable<IColumn> referencingColumns,
@@ -108,6 +118,11 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
     IDeterminedHash referencingTableHash,
     IEnumerable<IColumn> referencingColumns,
@@ -115,12 +130,17 @@ public sealed record ForeignKeyHash : IDeterminedHash
     IDeterminedHash referencedColumnsHash)
     : this(
         referencingTableHash,
-        new DeterminedHash(referencingColumns.Select(c => new ColumnHash(c))),
+        new OrderedColumnsHash(referencingColumns),
         referencedTable,
         referencedColumnsHash
     )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         IDeterminedHash referencingTableHash,
         IDeterminedHash referencingColumnsHash,
@@ -134,6 +154,16 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IDeterminedHash referencingColumnsHash,
@@ -156,10 +186,15 @@ public sealed record ForeignKeyHash : IDeterminedHash
             referencingTableHash,
             referencingColumns,
             referencedTableHash,
-            new DeterminedHash(referencedColumns.Select(c => new ColumnHash(c)))
+            new OrderedColumnsHash(referencedColumns)
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IDeterminedHash referencingColumnsHash,
@@ -173,6 +208,11 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IEnumerable<IColumn> referencingColumns,
@@ -186,6 +226,11 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         IDeterminedHash referencingTableHash,
         IDeterminedHash referencingColumnsHash,
@@ -195,10 +240,20 @@ public sealed record ForeignKeyHash : IDeterminedHash
             referencingTableHash,
             referencingColumnsHash,
             referencedTableHash,
-            new DeterminedHash(referencedColumns.Select(c => new ColumnHash(c)))
+            new OrderedColumnsHash(referencedColumns)
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         IDeterminedHash referencingTableHash,
         IDeterminedHash referencingColumnsHash,
@@ -212,6 +267,11 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         IDeterminedHash referencingTableHash,
         IEnumerable<IColumn> referencingColumns,
@@ -219,12 +279,22 @@ public sealed record ForeignKeyHash : IDeterminedHash
         IDeterminedHash referencedColumnsHash)
         : this(
             referencingTableHash,
-            new DeterminedHash(referencingColumns.Select(c => new ColumnHash(c))),
+            new OrderedColumnsHash(referencingColumns),
             referencedTableHash,
             referencedColumnsHash
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         ITable referencingTable,
         IDeterminedHash referencingColumnsHash,
@@ -238,6 +308,16 @@ public sealed record ForeignKeyHash : IDeterminedHash
         )
     { }
 
+    /// <param name="referencingColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referencing columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
+    /// <param name="referencedColumnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the referenced columns, in key order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public ForeignKeyHash(
         IDeterminedHash referencingTableHash,
         IDeterminedHash referencingColumnsHash,

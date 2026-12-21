@@ -8,8 +8,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`OrderedColumnsHash`** — order-dependent hash of a column list: its own
+  16-byte type prefix followed by the 32-byte `ColumnHash` of each column in
+  list order. Reordering, repeating or removing a column changes the hash.
+
 ### Changed
 
+- **Breaking:** `IndexHash` now hashes the index columns in order, and
+  `ForeignKeyHash` hashes the referencing and referenced columns each in
+  order, both with `OrderedColumnsHash`. An index on `(a, b)` no longer has
+  the same hash as one on `(b, a)`, and a composite foreign key whose
+  column pairing changes no longer keeps its hash. The hash values of every
+  index, every foreign key, every table with at least one index and every
+  schema that contains such a table or any foreign key change. PostgreSQL
+  object names derived from these hashes change as well; this is handled by
+  the one-time rename of Pure.RelationalSchema.Storage.PostgreSQL.Migration
+  (kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Migration#31).
+- **Breaking:** the `IndexHash` and `ForeignKeyHash` constructors that take a
+  pre-computed columns hash now expect an `OrderedColumnsHash`. An
+  order-independent `DeterminedHash` of the column hashes, as used before,
+  gives a value that differs from the one computed from the columns.
 - **Breaking:** updated `Pure.HashCodes` to 3.0.0, which changes how strings
   and aggregates are hashed. Every hash value produced by this package
   changes, so persisted hashes must be recomputed.
@@ -18,6 +38,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   byte with `SequenceEqual`. This also affects `==` and `!=` between two
   different instances and APIs that call `Equals` internally, such as
   `List<T>.Contains`.
+
+### Fixed
+
+- Composite indexes that differ only in column order no longer share a hash
+  (#166).
+- Composite foreign keys whose referencing and referenced columns are paired
+  differently no longer share a hash (#124).
 
 ---
 

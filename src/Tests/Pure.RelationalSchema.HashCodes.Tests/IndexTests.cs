@@ -47,9 +47,7 @@ public sealed record IndexTests
                 [
                     .. _typePrefix,
                     .. new DeterminedHash(randomIndex.IsUnique),
-                    .. new DeterminedHash(
-                        randomIndex.Columns.Select(x => new ColumnHash(x))
-                    ),
+                    .. new OrderedColumnsHash(randomIndex.Columns),
                 ]
             )
             .AsEnumerable()
@@ -81,7 +79,7 @@ public sealed record IndexTests
             [
                 .. _typePrefix,
                 .. new DeterminedHash(randomIndex.IsUnique),
-                .. new DeterminedHash(randomIndex.Columns.Select(x => new ColumnHash(x))),
+                .. new OrderedColumnsHash(randomIndex.Columns),
             ]
         );
 
@@ -89,18 +87,30 @@ public sealed record IndexTests
     }
 
     [Fact]
-    public void ColumnsOrderNotMatter()
+    public void ColumnsOrderMatters()
     {
-        IIndex randomIndex = new RandomIndex();
+        IReadOnlyCollection<IColumn> columns =
+        [
+            new Column(new String("asd"), new DateColumnType()),
+            new Column(new String("qwe"), new TimeColumnType()),
+        ];
 
-        IIndex indexWithReversedColumns = new Index(
-            randomIndex.IsUnique,
-            randomIndex.Columns.Reverse()
+        Assert.False(
+            new IndexHash(new Index(new True(), columns)).SequenceEqual(
+                new IndexHash(new Index(new True(), columns.Reverse()))
+            )
         );
+    }
 
-        Assert.Equal(
-            new IndexHash(randomIndex).AsEnumerable(),
-            new IndexHash(indexWithReversedColumns).AsEnumerable()
+    [Fact]
+    public void RepeatedColumnProducesDifferentHash()
+    {
+        IColumn column = new Column(new String("asd"), new DateColumnType());
+
+        Assert.False(
+            new IndexHash(new Index(new True(), [column])).SequenceEqual(
+                new IndexHash(new Index(new True(), [column, column]))
+            )
         );
     }
 
@@ -142,7 +152,7 @@ public sealed record IndexTests
         IBool isUnique = index.IsUnique;
         IEnumerable<IColumn> columns = index.Columns;
 
-        IDeterminedHash columnsHash = new DeterminedHash(columns.Select(c => new ColumnHash(c)));
+        IDeterminedHash columnsHash = new OrderedColumnsHash(columns);
 
         IndexHash expected = new IndexHash(index);
         IndexHash actual = new IndexHash(isUnique, columnsHash);
@@ -159,7 +169,7 @@ public sealed record IndexTests
         IEnumerable<IColumn> columns = index.Columns;
 
         IDeterminedHash isUniqueHash = new DeterminedHash(isUnique);
-        IDeterminedHash columnsHash = new DeterminedHash(columns.Select(c => new ColumnHash(c)));
+        IDeterminedHash columnsHash = new OrderedColumnsHash(columns);
 
         IndexHash expected = new IndexHash(index);
         IndexHash actual = new IndexHash(isUniqueHash, columnsHash);
@@ -182,7 +192,7 @@ public sealed record IndexTests
         ];
 
         Assert.Equal(
-            "59169B2F0B541CF9FAEE144AFB77D2E65838DBF3A78DB2A2D4A09801FCEAC0F1",
+            "D88D2E55733D08FA2EB26828B89D64F0E636196AE5F3139A22D3E5BA57024045",
             Convert.ToHexString(new IndexHash(new Index(uniqueness, columns)).ToArray())
         );
     }
@@ -197,7 +207,7 @@ public sealed record IndexTests
             [
                 .. _typePrefix,
                 .. new DeterminedHash(uniqueness),
-                .. new DeterminedHash(columns.Select(x => new ColumnHash(x))),
+                .. new OrderedColumnsHash(columns),
             ]
         );
 
