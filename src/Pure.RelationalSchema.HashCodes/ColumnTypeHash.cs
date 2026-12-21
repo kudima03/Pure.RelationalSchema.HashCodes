@@ -53,6 +53,11 @@ public sealed record ColumnTypeHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(ColumnTypeHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

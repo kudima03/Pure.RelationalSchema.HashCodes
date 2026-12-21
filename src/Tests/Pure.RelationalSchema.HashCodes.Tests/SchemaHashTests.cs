@@ -423,6 +423,24 @@ public sealed record SchemaHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ISchema schema = new RandomSchema();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SchemaHash(schema).Equals(new SchemaHash(schema))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SchemaHash(new RandomSchema()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

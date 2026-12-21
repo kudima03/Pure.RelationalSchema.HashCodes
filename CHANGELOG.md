@@ -13,6 +13,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Breaking:** updated `Pure.HashCodes` to 3.0.0, which changes how strings
   and aggregates are hashed. Every hash value produced by this package
   changes, so persisted hashes must be recomputed.
+- **Breaking:** `Equals` now throws `NotSupportedException` on every hash
+  type, as `GetHashCode` and `ToString` already did. Compare hashes byte by
+  byte with `SequenceEqual`. This also affects `==` and `!=` between two
+  different instances and APIs that call `Equals` internally, such as
+  `List<T>.Contains`.
 
 ---
 

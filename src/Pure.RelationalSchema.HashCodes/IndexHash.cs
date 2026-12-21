@@ -79,6 +79,11 @@ public sealed record IndexHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(IndexHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

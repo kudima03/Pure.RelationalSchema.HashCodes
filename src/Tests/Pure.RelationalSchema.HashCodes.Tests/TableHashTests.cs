@@ -9,6 +9,7 @@ using Pure.Primitives.Random.String;
 using Pure.Primitives.String;
 using Pure.RelationalSchema.Abstractions.Column;
 using Pure.RelationalSchema.Abstractions.Index;
+using Pure.RelationalSchema.Abstractions.Table;
 using Pure.RelationalSchema.ColumnType;
 using String = Pure.Primitives.String.String;
 
@@ -393,6 +394,24 @@ public sealed record TableHashTests
         );
 
         Assert.Equal(expectedHash, new TableHash(new Table(name, columns, indexes)));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ITable table = new Table(new EmptyString(), [], []);
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TableHash(table).Equals(new TableHash(table))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TableHash(new Table(new EmptyString(), [], [])).Equals(new object())
+        );
     }
 
     [Fact]

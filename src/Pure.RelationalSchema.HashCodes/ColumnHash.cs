@@ -78,6 +78,11 @@ public sealed record ColumnHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(ColumnHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

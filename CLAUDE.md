@@ -35,7 +35,7 @@ Collections are hashed order-independently via `DeterminedHash(IEnumerable<IDete
 
 Each type prefixes a unique 16-byte constant before SHA-256 to prevent cross-type hash collisions.
 
-`GetHashCode()` and `ToString()` throw `NotSupportedException` — use `IEnumerable<byte>` / `.SequenceEqual()` for comparisons.
+`Equals()`, `GetHashCode()` and `ToString()` throw `NotSupportedException` — use `IEnumerable<byte>` / `.SequenceEqual()` for comparisons (in tests: `SequenceEqual` or the `Assert.Equal` overload for byte collections, never `Assert.Equal` on two hash records).
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0, net11.0. `IsAotCompatible = true`.
 

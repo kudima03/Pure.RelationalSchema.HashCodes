@@ -549,6 +549,24 @@ public sealed record ForeignKeyHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IForeignKey foreignKey = new RandomForeignKey();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ForeignKeyHash(foreignKey).Equals(new ForeignKeyHash(foreignKey))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ForeignKeyHash(new RandomForeignKey()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

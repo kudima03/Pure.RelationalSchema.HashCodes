@@ -120,6 +120,11 @@ public sealed record TableHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(TableHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

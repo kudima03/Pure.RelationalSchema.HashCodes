@@ -22,7 +22,7 @@ Deterministic hash implementations for relational schema components in the **Pur
 | `IndexHash` | uniqueness flag, columns collection |
 | `ForeignKeyHash` | referencing table, referencing columns, referenced table, referenced columns |
 
-Every type is a `sealed record` implementing `IDeterminedHash` and `IEnumerable<byte>` — the underlying bytes of its SHA-256 digest. Calling `GetHashCode()` or `ToString()` throws `NotSupportedException` by design; use byte enumeration for equality checks.
+Every type is a `sealed record` implementing `IDeterminedHash` and `IEnumerable<byte>` — the underlying bytes of its SHA-256 digest. Calling `Equals()`, `GetHashCode()` or `ToString()` throws `NotSupportedException` by design; compare hashes byte by byte with `SequenceEqual`.
 
 Each type embeds a unique 16-byte domain-separation prefix before hashing, so hashes of structurally identical values from different types are never equal.
 

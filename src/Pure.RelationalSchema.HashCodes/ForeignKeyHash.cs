@@ -266,6 +266,11 @@ public sealed record ForeignKeyHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(ForeignKeyHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

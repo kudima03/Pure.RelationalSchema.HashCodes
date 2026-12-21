@@ -95,6 +95,24 @@ public sealed record ColumnTypeHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IColumnType columnType = new RandomColumnType();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnTypeHash(columnType).Equals(new ColumnTypeHash(columnType))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnTypeHash(new RandomColumnType()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

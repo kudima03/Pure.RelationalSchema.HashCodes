@@ -205,6 +205,24 @@ public sealed record IndexTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IIndex index = new RandomIndex();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new IndexHash(index).Equals(new IndexHash(index))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new IndexHash(new RandomIndex()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
