@@ -19,25 +19,26 @@ CI additionally passes `-p:AssemblyVersion` (pinned to the major) and `-p:FileVe
 
 ## Architecture
 
-This is a **hash library** — six `sealed record` types implementing `IDeterminedHash` from `Pure.HashCodes.Abstractions`, each computing a deterministic SHA-256 digest for a different relational schema component.
+This is a **hash library** — seven `sealed record` types implementing `IDeterminedHash` from `Pure.HashCodes.Abstractions`, each computing a deterministic SHA-256 digest for a different relational schema component.
 
 **Type hierarchy by schema layer:**
 - `SchemaHash` — hashes name + tables + foreign keys
 - `TableHash` — hashes name + columns + indexes
 - `ColumnHash` — hashes name + column type
 - `ColumnTypeHash` — hashes column type name only
-- `IndexHash` — hashes uniqueness flag + columns
-- `ForeignKeyHash` — hashes referencing table + referencing columns + referenced table + referenced columns
+- `IndexHash` — hashes uniqueness flag + ordered columns
+- `ForeignKeyHash` — hashes referencing table + ordered referencing columns + referenced table + ordered referenced columns
+- `OrderedColumnsHash` — hashes a column list in list order: type prefix followed by each 32-byte `ColumnHash`, passed to `DeterminedHash(IEnumerable<byte>)`
 
 All types accept either raw domain objects (`ISchema`, `ITable`, etc. from `Pure.RelationalSchema.Abstractions`) or pre-computed `IDeterminedHash` values. Each constructor variant accepts a different mix, allowing callers to reuse partial hash results.
 
-Collections are hashed order-independently via `DeterminedHash(IEnumerable<IDeterminedHash>)`.
+A table's columns and indexes and a schema's tables and foreign keys are hashed order-independently via `DeterminedHash(IEnumerable<IDeterminedHash>)`. Index columns and each foreign key side are ordered (`OrderedColumnsHash`); constructors that take a pre-computed columns hash for them expect an `OrderedColumnsHash`.
 
 Each type prefixes a unique 16-byte constant before SHA-256 to prevent cross-type hash collisions.
 
-`GetHashCode()` and `ToString()` throw `NotSupportedException` — use `IEnumerable<byte>` / `.SequenceEqual()` for comparisons.
+`Equals()`, `GetHashCode()` and `ToString()` throw `NotSupportedException` — use `IEnumerable<byte>` / `.SequenceEqual()` for comparisons (in tests: `SequenceEqual` or the `Assert.Equal` overload for byte collections, never `Assert.Equal` on two hash records).
 
-**Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0, net11.0. `IsAotCompatible = true`.
+**Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. `IsAotCompatible = true`.
 
 **Package validation:** `EnablePackageValidation = true`, baseline version 3.4.0. Breaking API changes fail the build.
 

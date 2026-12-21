@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Security.Cryptography;
-using Pure.HashCodes;
 using Pure.HashCodes.Abstractions;
 using Pure.Primitives.Bool;
 using Pure.RelationalSchema.Abstractions.Column;
@@ -50,13 +49,9 @@ public sealed record ForeignKeyHashTests
                 [
                     .. _typePrefix,
                     .. new TableHash(randomForeignKey.ReferencingTable),
-                    .. new DeterminedHash(
-                        randomForeignKey.ReferencingColumns.Select(x => new ColumnHash(x))
-                    ),
+                    .. new OrderedColumnsHash(randomForeignKey.ReferencingColumns),
                     .. new TableHash(randomForeignKey.ReferencedTable),
-                    .. new DeterminedHash(
-                        randomForeignKey.ReferencedColumns.Select(x => new ColumnHash(x))
-                    ),
+                    .. new OrderedColumnsHash(randomForeignKey.ReferencedColumns),
                 ]
             )
             .AsEnumerable()
@@ -88,13 +83,9 @@ public sealed record ForeignKeyHashTests
             [
                 .. _typePrefix,
                 .. new TableHash(randomForeignKey.ReferencingTable),
-                .. new DeterminedHash(
-                    randomForeignKey.ReferencingColumns.Select(x => new ColumnHash(x))
-                ),
+                .. new OrderedColumnsHash(randomForeignKey.ReferencingColumns),
                 .. new TableHash(randomForeignKey.ReferencedTable),
-                .. new DeterminedHash(
-                    randomForeignKey.ReferencedColumns.Select(x => new ColumnHash(x))
-                ),
+                .. new OrderedColumnsHash(randomForeignKey.ReferencedColumns),
             ]
         );
 
@@ -150,7 +141,9 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         ITable referencingTable = fk.ReferencingTable;
-        DeterminedHash referencingColumnsHash = new DeterminedHash(fk.ReferencingColumns.Select(c => new ColumnHash(c)));
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
+        );
         ITable referencedTable = fk.ReferencedTable;
         IEnumerable<IColumn> referencedColumns = fk.ReferencedColumns;
 
@@ -194,7 +187,9 @@ public sealed record ForeignKeyHashTests
         ITable referencingTable = fk.ReferencingTable;
         IEnumerable<IColumn> referencingColumns = fk.ReferencingColumns;
         ITable referencedTable = fk.ReferencedTable;
-        DeterminedHash referencedColumnsHash = new DeterminedHash(fk.ReferencedColumns.Select(c => new ColumnHash(c)));
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
+        );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
         ForeignKeyHash actual = new ForeignKeyHash(
@@ -215,7 +210,9 @@ public sealed record ForeignKeyHashTests
         TableHash referencingTableHash = new TableHash(fk.ReferencingTable);
         IEnumerable<IColumn> referencingColumns = fk.ReferencingColumns;
         ITable referencedTable = fk.ReferencedTable;
-        DeterminedHash referencedColumnsHash = new DeterminedHash(fk.ReferencedColumns.Select(c => new ColumnHash(c)));
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
+        );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
         ForeignKeyHash actual = new ForeignKeyHash(
@@ -234,8 +231,8 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         IDeterminedHash referencingTableHash = new TableHash(fk.ReferencingTable);
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         ITable referencedTable = fk.ReferencedTable;
         IEnumerable<IColumn> referencedColumns = fk.ReferencedColumns;
@@ -257,12 +254,12 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         ITable referencingTable = fk.ReferencingTable;
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         ITable referencedTable = fk.ReferencedTable;
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -303,8 +300,8 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         ITable referencingTable = fk.ReferencingTable;
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
         IEnumerable<IColumn> referencedColumns = fk.ReferencedColumns;
@@ -328,8 +325,8 @@ public sealed record ForeignKeyHashTests
         ITable referencingTable = fk.ReferencingTable;
         IEnumerable<IColumn> referencingColumns = fk.ReferencingColumns;
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -349,8 +346,8 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         IDeterminedHash referencingTableHash = new TableHash(fk.ReferencingTable);
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
         IEnumerable<IColumn> referencedColumns = fk.ReferencedColumns;
@@ -372,12 +369,12 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         IDeterminedHash referencingTableHash = new TableHash(fk.ReferencingTable);
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         ITable referencedTable = fk.ReferencedTable;
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -399,8 +396,8 @@ public sealed record ForeignKeyHashTests
         IDeterminedHash referencingTableHash = new TableHash(fk.ReferencingTable);
         IEnumerable<IColumn> referencingColumns = fk.ReferencingColumns;
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -420,12 +417,12 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         ITable referencingTable = fk.ReferencingTable;
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -445,12 +442,12 @@ public sealed record ForeignKeyHashTests
         IForeignKey fk = new RandomForeignKey();
 
         IDeterminedHash referencingTableHash = new TableHash(fk.ReferencingTable);
-        IDeterminedHash referencingColumnsHash = new DeterminedHash(
-            fk.ReferencingColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencingColumnsHash = new OrderedColumnsHash(
+            fk.ReferencingColumns
         );
         IDeterminedHash referencedTableHash = new TableHash(fk.ReferencedTable);
-        IDeterminedHash referencedColumnsHash = new DeterminedHash(
-            fk.ReferencedColumns.Select(c => new ColumnHash(c))
+        IDeterminedHash referencedColumnsHash = new OrderedColumnsHash(
+            fk.ReferencedColumns
         );
 
         ForeignKeyHash expected = new ForeignKeyHash(fk);
@@ -501,7 +498,7 @@ public sealed record ForeignKeyHashTests
         );
 
         Assert.Equal(
-            "92683CB2463C911400D18121CBFBE36AF89C4B67926228E308BF78BC1590438D",
+            "43FF043944F9AAAF1D4B983453C0182A4F43778F8B70C54CE4B3C908D48E094F",
             Convert.ToHexString(new ForeignKeyHash(foreignKey).ToArray())
         );
     }
@@ -543,8 +540,74 @@ public sealed record ForeignKeyHashTests
         );
 
         Assert.Equal(
-            "54216FBD7A1DA51D3DA696527ED790ADB3B0A229BBEEE7DCDC8652E40F459879",
+            "0CFE92633AF7422341320C00B1A956533FFE71BCDD5C717D16109E581E4D9B43",
             Convert.ToHexString(new ForeignKeyHash(foreignKey).ToArray())
+        );
+    }
+
+    [Fact]
+    public void ReferencingColumnsOrderMatters()
+    {
+        IReadOnlyCollection<IColumn> columns = PairedColumns();
+        ITable referencing = new Table(new String("a"), columns.Take(2), []);
+        ITable referenced = new Table(new String("b"), columns.Skip(2), []);
+
+        Assert.False(
+            new ForeignKeyHash(
+                referencing,
+                columns.Take(2),
+                referenced,
+                columns.Skip(2)
+            ).SequenceEqual(
+                new ForeignKeyHash(
+                    referencing,
+                    columns.Take(2).Reverse(),
+                    referenced,
+                    columns.Skip(2)
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ReferencedColumnsOrderMatters()
+    {
+        IReadOnlyCollection<IColumn> columns = PairedColumns();
+        ITable referencing = new Table(new String("a"), columns.Take(2), []);
+        ITable referenced = new Table(new String("b"), columns.Skip(2), []);
+
+        Assert.False(
+            new ForeignKeyHash(
+                referencing,
+                columns.Take(2),
+                referenced,
+                columns.Skip(2)
+            ).SequenceEqual(
+                new ForeignKeyHash(
+                    referencing,
+                    columns.Take(2),
+                    referenced,
+                    columns.Skip(2).Reverse()
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IForeignKey foreignKey = new RandomForeignKey();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ForeignKeyHash(foreignKey).Equals(new ForeignKeyHash(foreignKey))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ForeignKeyHash(new RandomForeignKey()).Equals(new object())
         );
     }
 
@@ -562,5 +625,16 @@ public sealed record ForeignKeyHashTests
         _ = Assert.Throws<NotSupportedException>(() =>
             new ForeignKeyHash(new RandomForeignKey()).ToString()
         );
+    }
+
+    private static IReadOnlyCollection<IColumn> PairedColumns()
+    {
+        return
+        [
+            new Column(new String("a1"), new IntColumnType()),
+            new Column(new String("a2"), new IntColumnType()),
+            new Column(new String("b1"), new IntColumnType()),
+            new Column(new String("b2"), new IntColumnType()),
+        ];
     }
 }

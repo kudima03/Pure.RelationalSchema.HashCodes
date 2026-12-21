@@ -49,16 +49,26 @@ public sealed record IndexHash : IDeterminedHash
     public IndexHash(IDeterminedHash isUniqueHash, IEnumerable<IColumn> columns)
         : this(
             isUniqueHash,
-            new DeterminedHash(columns.Select(c => new ColumnHash(c)))
+            new OrderedColumnsHash(columns)
         )
     { }
 
+    /// <param name="columnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the index columns, in index order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public IndexHash(IBool isUnique, IDeterminedHash columnsHash)
         : this(
               new DeterminedHash(isUnique),
               columnsHash)
     { }
 
+    /// <param name="columnsHash">
+    /// The <see cref="OrderedColumnsHash"/> of the index columns, in index order.
+    /// Any other hash gives a value that differs from the one computed from
+    /// the columns themselves.
+    /// </param>
     public IndexHash(IDeterminedHash isUniqueHash, IDeterminedHash columnsHash)
     {
         _isUniqueHash = isUniqueHash;
@@ -77,6 +87,11 @@ public sealed record IndexHash : IDeterminedHash
     IEnumerator IEnumerable.GetEnumerator()
     {
         return GetEnumerator();
+    }
+
+    public bool Equals(IndexHash? other)
+    {
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

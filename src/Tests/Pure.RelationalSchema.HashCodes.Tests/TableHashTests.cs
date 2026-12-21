@@ -9,6 +9,7 @@ using Pure.Primitives.Random.String;
 using Pure.Primitives.String;
 using Pure.RelationalSchema.Abstractions.Column;
 using Pure.RelationalSchema.Abstractions.Index;
+using Pure.RelationalSchema.Abstractions.Table;
 using Pure.RelationalSchema.ColumnType;
 using String = Pure.Primitives.String.String;
 
@@ -165,7 +166,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns.Reverse(), indexes)).ToArray()
             )
@@ -193,9 +194,34 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes.Reverse())).ToArray()
+            )
+        );
+    }
+
+    [Fact]
+    public void IndexColumnsOrderMatters()
+    {
+        IColumn first = new Column(new String("a"), new IntColumnType());
+        IColumn second = new Column(new String("b"), new IntColumnType());
+
+        Assert.False(
+            new TableHash(
+                new Table(
+                    new String("t"),
+                    [first, second],
+                    [new Index(new False(), [first, second])]
+                )
+            ).SequenceEqual(
+                new TableHash(
+                    new Table(
+                        new String("t"),
+                        [first, second],
+                        [new Index(new False(), [second, first])]
+                    )
+                )
             )
         );
     }
@@ -349,7 +375,7 @@ public sealed record TableHashTests
         ];
 
         Assert.Equal(
-            "BEF6FF6D2D6180367A589DDF981080F3EAC06FBE2221321CAAEDDEF87B401245",
+            "CF72D8169D2DB97BBAB422F1E81EC9BC82F01C259BB83395C5A1F92B42F55313",
             Convert.ToHexString(
                 new TableHash(new Table(name, columns, indexes)).ToArray()
             )
@@ -392,7 +418,28 @@ public sealed record TableHashTests
             ]
         );
 
-        Assert.Equal(expectedHash, new TableHash(new Table(name, columns, indexes)));
+        Assert.Equal(
+            expectedHash,
+            new TableHash(new Table(name, columns, indexes))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ITable table = new Table(new EmptyString(), [], []);
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TableHash(table).Equals(new TableHash(table))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TableHash(new Table(new EmptyString(), [], [])).Equals(new object())
+        );
     }
 
     [Fact]

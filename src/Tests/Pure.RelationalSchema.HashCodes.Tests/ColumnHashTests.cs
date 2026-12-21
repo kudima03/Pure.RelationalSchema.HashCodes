@@ -80,9 +80,10 @@ public sealed record ColumnHashTests
     {
         IColumn randomColumn = new RandomColumn();
 
-        Assert.Equal(
-            new ColumnHash(randomColumn),
-            new ColumnHash(randomColumn.Name, randomColumn.Type)
+        Assert.True(
+            new ColumnHash(randomColumn).SequenceEqual(
+                new ColumnHash(randomColumn.Name, randomColumn.Type)
+            )
         );
     }
 
@@ -92,9 +93,10 @@ public sealed record ColumnHashTests
         IColumn randomColumn = new RandomColumn();
         IDeterminedHash nameHash = new DeterminedHash(randomColumn.Name);
 
-        Assert.Equal(
-            new ColumnHash(randomColumn),
-            new ColumnHash(nameHash, randomColumn.Type)
+        Assert.True(
+            new ColumnHash(randomColumn).SequenceEqual(
+                new ColumnHash(nameHash, randomColumn.Type)
+            )
         );
     }
 
@@ -104,9 +106,10 @@ public sealed record ColumnHashTests
         IColumn randomColumn = new RandomColumn();
         IDeterminedHash typeHash = new ColumnTypeHash(randomColumn.Type);
 
-        Assert.Equal(
-            new ColumnHash(randomColumn),
-            new ColumnHash(randomColumn.Name, typeHash)
+        Assert.True(
+            new ColumnHash(randomColumn).SequenceEqual(
+                new ColumnHash(randomColumn.Name, typeHash)
+            )
         );
     }
 
@@ -118,9 +121,28 @@ public sealed record ColumnHashTests
         IDeterminedHash nameHash = new DeterminedHash(randomColumn.Name);
         IDeterminedHash typeHash = new ColumnTypeHash(randomColumn.Type);
 
-        Assert.Equal(
-            new ColumnHash(randomColumn),
-            new ColumnHash(nameHash, typeHash)
+        Assert.True(
+            new ColumnHash(randomColumn).SequenceEqual(
+                new ColumnHash(nameHash, typeHash)
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IColumn column = new RandomColumn();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnHash(column).Equals(new ColumnHash(column))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnHash(new RandomColumn()).Equals(new object())
         );
     }
 

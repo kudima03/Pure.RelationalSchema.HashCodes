@@ -120,6 +120,11 @@ public sealed record SchemaHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(SchemaHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

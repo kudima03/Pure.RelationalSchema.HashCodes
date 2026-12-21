@@ -73,9 +73,10 @@ public sealed record ColumnTypeHashTests
     {
         IColumnType columnType = new RandomColumnType();
 
-        Assert.Equal(
-            new ColumnTypeHash(columnType),
-            new ColumnTypeHash(columnType.Name)
+        Assert.True(
+            new ColumnTypeHash(columnType).SequenceEqual(
+                new ColumnTypeHash(columnType.Name)
+            )
         );
     }
 
@@ -86,9 +87,28 @@ public sealed record ColumnTypeHashTests
 
         IDeterminedHash nameHash = new DeterminedHash(columnType.Name);
 
-        Assert.Equal(
-            new ColumnTypeHash(columnType),
-            new ColumnTypeHash(nameHash)
+        Assert.True(
+            new ColumnTypeHash(columnType).SequenceEqual(
+                new ColumnTypeHash(nameHash)
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IColumnType columnType = new RandomColumnType();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnTypeHash(columnType).Equals(new ColumnTypeHash(columnType))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColumnTypeHash(new RandomColumnType()).Equals(new object())
         );
     }
 

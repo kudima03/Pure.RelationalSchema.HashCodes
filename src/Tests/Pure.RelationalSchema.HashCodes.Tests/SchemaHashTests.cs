@@ -111,9 +111,10 @@ public sealed record SchemaHashTests
             randomSchema.ForeignKeys
         );
 
-        Assert.Equal(
-            new SchemaHash(randomSchema).AsEnumerable(),
-            new SchemaHash(schemaWithReversedTables).AsEnumerable()
+        Assert.True(
+            new SchemaHash(randomSchema).SequenceEqual(
+                new SchemaHash(schemaWithReversedTables)
+            )
         );
     }
 
@@ -128,9 +129,10 @@ public sealed record SchemaHashTests
             randomSchema.ForeignKeys.Reverse()
         );
 
-        Assert.Equal(
-            new SchemaHash(randomSchema).AsEnumerable(),
-            new SchemaHash(schemaWithReversedTables).AsEnumerable()
+        Assert.True(
+            new SchemaHash(randomSchema).SequenceEqual(
+                new SchemaHash(schemaWithReversedTables)
+            )
         );
     }
 
@@ -391,7 +393,7 @@ public sealed record SchemaHashTests
         ];
 
         Assert.Equal(
-            "CA2280C217ACD33B5FBD7E32CE7B9BCEA3FAE6356BFADFB3D6FCCFBDF9AEDC2C",
+            "C01671BCE91FD8396F8AE0BBC09A0358FC56FEBEB77A7B3642E2643821FF7513",
             Convert.ToHexString(
                 new SchemaHash(new Schema(name, tables, foreignKeys)).ToArray()
             )
@@ -414,7 +416,28 @@ public sealed record SchemaHashTests
             ]
         );
 
-        Assert.Equal(expectedHash, new SchemaHash(new Schema(name, tables, foreignKeys)));
+        Assert.Equal(
+            expectedHash,
+            new SchemaHash(new Schema(name, tables, foreignKeys))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ISchema schema = new RandomSchema();
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SchemaHash(schema).Equals(new SchemaHash(schema))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SchemaHash(new RandomSchema()).Equals(new object())
+        );
     }
 
     [Fact]
